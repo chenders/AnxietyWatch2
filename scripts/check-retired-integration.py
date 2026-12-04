@@ -54,9 +54,18 @@ def check(root: Path) -> list[str]:
 
 def self_test() -> None:
     for value in (
-        b"Oura", b"OURA", b"oura_ring_5.md", b"ble.emay_oura_cuff", b"oura-ble",
-        b"importer-oura.timer", b"x-oura-signature", b"OuraManager", b"syncOuraData",
-        b"ouraClient", b"OURA_CLIENT", b"OURACLIENT",
+        b"Oura",
+        b"OURA",
+        b"oura_ring_5.md",
+        b"ble.emay_oura_cuff",
+        b"oura-ble",
+        b"importer-oura.timer",
+        b"x-oura-signature",
+        b"OuraManager",
+        b"syncOuraData",
+        b"ouraClient",
+        b"OURA_CLIENT",
+        b"OURACLIENT",
     ):
         if not TOKEN.search(value):
             raise AssertionError(f"missed meaningful token: {value!r}")
