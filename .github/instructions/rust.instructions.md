@@ -9,9 +9,9 @@ alarm. Review it that way.
 
 ## Radio decoders — the highest-risk code here
 
-Any function parsing bytes off Bluetooth (`0x2A35` blood pressure, `0x2A37` heart rate, EMAY frames,
-Oura frames) sees **attacker-controlled input**. A malformed advertisement or truncated GATT
-indication is not hypothetical — it is what BlueZ hands you when a device browns out mid-packet.
+Any function parsing bytes off Bluetooth (`0x2A35` blood pressure, `0x2A37` heart rate, EMAY frames)
+sees **attacker-controlled input**. A malformed advertisement or truncated GATT indication is not
+hypothetical — it is what BlueZ hands you when a device browns out mid-packet.
 
 Required shape, flag any deviation:
 

@@ -277,6 +277,6 @@ is the envelope `HOMEASSISTANT-PRIOR-ART.md` §1 recommends reimplementing (~200
 One HA rule that *does* transfer despite being trust-machinery: **protocol parsing lives in a
 separate library with zero framework imports and zero I/O** — bytes in, typed values out. The HA
 reason is reviewability; the reason it transfers is testability and blast radius (a parser fix is a
-version bump, not a core change). The Rust form: decoder crates (`oura-ble`, `emay-sleepo2`,
+version bump, not a core change). The Rust form: decoder crates (`emay-sleepo2`,
 `polar-h10`) are `no_std`-ish pure `&[u8] → Result<Reading, ParseError>` with the appliance holding
 the only dependency edge. This is already the workspace shape; HA is confirmation, not a change.

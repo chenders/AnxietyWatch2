@@ -31,6 +31,8 @@ jobs:
           python3 scripts/check-amendment-refs.py
           bash -n scripts/air11-pi-acceptance.sh
           scripts/air11-pi-acceptance.sh --help
+      - name: Removed integration stays out of the tracked tree
+        run: python3 scripts/check-retired-integration.py --self-test
       # The file list comes from `git ls-files`, not an enumeration, so a script
       # added later is covered without anyone remembering to edit this workflow.
       # Severity stays at `warning`: the gate exists because a fail-open

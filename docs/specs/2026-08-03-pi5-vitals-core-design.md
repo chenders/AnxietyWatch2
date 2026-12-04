@@ -240,7 +240,7 @@ buys nothing.
 | Phone | Swift | Unchanged. |
 
 **Wire decoders are fuzzed, not trusted.** Every function parsing bytes off a radio —
-`0x2A35` blood pressure, `0x2A37` heart rate, EMAY frames, Oura frames — is a pure
+`0x2A35` blood pressure, `0x2A37` heart rate, EMAY frames — is a pure
 `(const uint8_t*, size_t) → result` with no allocation, reached by a libFuzzer harness in CI with a
 seed corpus of real captures. The repo already carries the fuzzing skills for this. Decoders are the
 only C in the system that sees hostile input, and they are the easiest possible shape to prove
@@ -375,7 +375,7 @@ Deliverable: take a blood pressure reading, watch it land in Postgres with corre
 
 ### Stage 4 — The BLE fleet
 
-`polar-collector`, `emay-collector`, then Oura. Multi-adapter discipline (explicit `hci` binding),
+`polar-collector`, `emay-collector`. Multi-adapter discipline (explicit `hci` binding),
 reconnect with backoff, per-source liveness into the silence detector. This is the stage that retires
 the phone's battery drain.
 
@@ -391,7 +391,7 @@ the project's actual goal; everything after is consolidation.
 ### Stage 6 — Migrate gen1-host
 
 Move the remaining domain tables (journal, medications, prescriptions, pharmacies, labs, songs,
-CPAP/AS11, Oura cloud) with their Flask API and admin UI into Docker on the Pi. Cloudflare tunnel for
+CPAP/AS11) with their Flask API and admin UI into Docker on the Pi. Cloudflare tunnel for
 remote access. Decommission gen1-host.
 
 ### Stage 7 — Thin the phone

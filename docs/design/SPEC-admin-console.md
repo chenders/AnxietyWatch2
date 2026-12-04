@@ -22,8 +22,8 @@ describes exists. Amend it when implementation contradicts it — see [§9b](#9b
 AnxietyWatch tracks anxiety from both sides — the severity you report and the physiology your devices
 record — so that a fifteen-minute psychiatrist appointment can be a data-informed conversation
 instead of an exchange of impressions. The journal is the anchor; everything else is context around
-it: medication doses with efficacy follow-up, HealthKit metrics, Polar H10 beat-to-beat HRV, Oura
-scores, CPAP nights, pulse oximetry, labs, prescriptions, pharmacies, songs. A correlation engine
+it: medication doses with efficacy follow-up, HealthKit metrics, Polar H10 beat-to-beat HRV,
+CPAP nights, pulse oximetry, labs, prescriptions, pharmacies, songs. A correlation engine
 finds which metrics actually move with anxiety, and a report generator turns the result into
 something you can hand a clinician.
 
@@ -419,7 +419,7 @@ These are the ways this box silently stops recording, and none of them involves 
 
 ### 4.4 Ingest
 
-One card per source — phone, ResMed cloud, ez Share SD, EDF upload, Oura, AS11 bridge, and each BLE
+One card per source — phone, ResMed cloud, ez Share SD, EDF upload, AS11 bridge, and each BLE
 radio — every card carrying:
 
 - State (`LIVE`/`FAILING`/`UNKNOWN`) computed against that source's declared cadence

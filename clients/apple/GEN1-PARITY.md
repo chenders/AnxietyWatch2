@@ -114,7 +114,7 @@ was shown or a status API returned `.unnecessary`.
 
 ### Removed or replaced
 
-- Polar H10, EMAY, Oura, and cuff BLE sessions move to Pi collectors.
+- Polar H10, EMAY, and cuff BLE sessions move to Pi collectors.
 - Local HealthKit mirror/archive, daily snapshots, baseline/trend/CNS/correlation analysis, and local
   PDF generation are removed.
 - Snapshot rebuild/refresh and store-replacement restore controls are obsolete.

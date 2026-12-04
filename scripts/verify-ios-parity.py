@@ -184,7 +184,7 @@ EXPECTED_CAPABILITIES = {
     "viewer.settings_diagnostics",
     "healthkit.source_sample_proxy",
     "ble.polar_h10",
-    "ble.emay_oura_cuff",
+    "ble.emay_cuff",
     "analysis.baselines_trends_cns_correlations",
     "storage.health_snapshots",
     "repair.rebuild_refresh_snapshots",

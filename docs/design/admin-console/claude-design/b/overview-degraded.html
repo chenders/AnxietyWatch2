@@ -51,7 +51,6 @@
       <div><span class="caps">Open findings</span><span class="mono">3</span></div>
       <div><span class="caps">Unsigned</span><span class="mono">3</span></div>
       <div><span class="caps">Struck (N/A)</span><span class="mono">2</span></div>
-      <div><span class="caps">Deferred</span><span class="mono">1 · expires 09 Aug</span></div>
       <div><span class="caps">Sheet countersigned</span><span class="mono" data-feed-age>2s</span> ago</div>
     </div>
   </header>
@@ -195,22 +194,9 @@
 
     <section class="block">
       <div class="block__hd">
-        <h2>Deferred and struck</h2>
-        <span class="block__count">3 items</span>
-        <div class="block__meta"><span class="caps">Excluded from the count above · every exclusion has a reason and most have an expiry</span></div>
-      </div>
-
-      <div class="item">
-        <span class="stamp stamp--pending" aria-hidden="true">⊘</span>
-        <span class="item__what">
-          <b>Ring is producing nightly data</b>
-          <span>Deferred, not struck. The ring is configured and the collector is attempting every
-          window; the ring simply has not been worn. This is a benign unsigned item with an expiry,
-          and on 09 August it returns to the block above on its own.</span>
-        </span>
-        <span class="item__read">2d 1h<span class="unit">since last</span>
-          <small>attempts continuing · 0 rows returned</small></span>
-        <span class="sig"><span class="defer">Deferred to 09 Aug</span><span class="sig__at">by operator, 03 Aug</span></span>
+        <h2>Struck</h2>
+        <span class="block__count">2 items</span>
+        <div class="block__meta"><span class="caps">Excluded from the count above · every exclusion has a reason</span></div>
       </div>
 
       <div class="item item--na">
@@ -316,14 +302,13 @@
           <caption>A night is signed when every configured, undeferred source produced data whose
           newest timestamp advanced. An empty box is a source that should have written and did not.</caption>
           <thead><tr><th scope="col">Night</th><th scope="col">HRV</th><th scope="col">SpO₂</th>
-            <th scope="col">CPAP</th><th scope="col">Ring</th><th scope="col">Journal</th>
+            <th scope="col">CPAP</th><th scope="col">Journal</th>
             <th scope="col">Meds</th><th class="num" scope="col">Signed</th></tr></thead>
           <tbody>
             <tr><th scope="row">04–05 Aug</th>
               <td><span class="stamp stamp--open"><span aria-hidden="true">✕</span><span class="sr-only">open finding</span></span></td>
               <td><span class="stamp stamp--unsigned"><span class="sr-only">unsigned</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td><span class="stamp stamp--pending"><span aria-hidden="true">⊘</span><span class="sr-only">deferred</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td class="num">3 / 5</td></tr>
@@ -331,7 +316,6 @@
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td><span class="stamp stamp--pending"><span aria-hidden="true">⊘</span><span class="sr-only">deferred</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td class="num">5 / 5</td></tr>
@@ -341,24 +325,21 @@
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td class="num">6 / 6</td></tr>
+              <td class="num">5 / 5</td></tr>
             <tr><th scope="row">01–02 Aug</th>
-              <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--unsigned"><span class="sr-only">unsigned</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td class="num">5 / 6</td></tr>
+              <td class="num">4 / 5</td></tr>
             <tr><th scope="row">31 Jul–01 Aug</th>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
               <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td><span class="stamp stamp--signed"><span aria-hidden="true">✓</span><span class="sr-only">signed</span></span></td>
-              <td class="num">6 / 6</td></tr>
+              <td class="num">5 / 5</td></tr>
           </tbody>
         </table>
       </div>
