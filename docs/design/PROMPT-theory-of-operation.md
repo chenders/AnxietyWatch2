@@ -36,7 +36,7 @@ honesty boundary is drawn once, at the top.
 - Sensors, with their cadences: Polar H10 chest strap (beat-to-beat RR intervals, continuous, the
   only true HRV source) · EMAY SleepO2 pulse oximeter (SpO₂ + pulse, ~1/s) · A&D UA-651BLE blood
   pressure cuff (on-demand readings) · ResMed AirSense 11 CPAP (one import per night: AHI, mask
-  leak, pressure) · phone HealthKit bridge (hourly push) · Oura ring via cloud (daily) · journal
+  leak, pressure) · phone HealthKit bridge (hourly push) · journal
   entries and medication doses, entered by hand — the anchor the physiology is context for.
 - One long-range BLE dongle (Sena UD100-G03) is the only radio. Collectors decode each device's
   protocol and append rows **already encoded in PostgreSQL binary COPY format** to an fsync'd

@@ -12,7 +12,7 @@ from AnxietyWatch v1; where v1 made a choice, it is re-argued from scratch or re
 
 | Component | Language | Chosen over |
 |---|---|---|
-| Wire decoders (`0x2A35`, `0x2A37`, EMAY, Oura) | **C11** | Rust, Zig |
+| Wire decoders (`0x2A35`, `0x2A37`, EMAY) | **C11** | Rust, Zig |
 | `vitalsd`, `libvitals` COPY encoder, spool | **C11** | Rust, Go |
 | `cns-engine` (detection fold) | **C11** | Rust, Swift |
 | `klaxond` | **C11** | anything with a runtime |

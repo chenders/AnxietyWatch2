@@ -70,7 +70,7 @@ This is why this project demands receipts. Its CI mutation-tests gates that once
 The labels below are part of the diagram: the honesty boundary is implementation state, not visual polish.
 
 ```text
-Polar H10 · EMAY SleepO2 · A&D BP cuff       CPAP · Oura · HealthKit
+Polar H10 · EMAY SleepO2 · A&D BP cuff       CPAP · HealthKit
                 │                                  planned imports
                 ▼
 collectors → pure decoders                  bp-collector and fleet: not built

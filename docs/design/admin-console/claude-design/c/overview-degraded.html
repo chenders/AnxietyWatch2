@@ -60,8 +60,8 @@
       <div class="fig fig--fault"><span class="fig__k">Edges losing data</span>
         <span class="fig__v">2</span><span class="muted-text">HRV capture, and the whole backup path</span></div>
       <div class="fig fig--severed"><span class="fig__k">Edges severed</span>
-        <span class="fig__v">6<span class="unit">of 19</span></span>
-        <span class="muted-text">1 at the source, 5 downstream</span></div>
+        <span class="fig__v">5<span class="unit">of 16</span></span>
+        <span class="muted-text">2 on the source path, 3 downstream</span></div>
       <div class="fig fig--degrade"><span class="fig__k">Edges impaired</span>
         <span class="fig__v">1</span><span class="muted-text">Spool drain slower than arrival</span></div>
       <div class="fig fig--fault"><span class="fig__k">Unbacked-up window</span>
@@ -79,10 +79,10 @@
           <div class="pane__body--flush">
 <svg class="graph" viewBox="0 0 1180 452" role="img" aria-labelledby="gt gd">
   <title id="gt">The path the record takes, from sensor to clinician report</title>
-  <desc id="gd">Seven sources on the left feed collectors, which feed the spool, then Postgres, then five
+  <desc id="gd">Six sources on the left feed collectors, which feed the spool, then Postgres, then five
   downstream sinks. The chest-strap path is drawn as losing data: its collector has failed and will not
   restart, so heart-rate-variability samples are being lost as they occur. The oximeter path is severed
-  after nine hours with no attempt, and the ring path is severed but muted until 9 August. The
+  after nine hours with no attempt. The
   spool-to-store link is impaired because the drain runs slower than arrival. The backup path is drawn as
   losing data because no backup has completed for nine days and the one verification ever attempted failed
   today. The correlations and the clinician report are severed downstream of all of this.</desc>
@@ -92,16 +92,12 @@
   <line class="e-break" x1="207" y1="97" x2="221" y2="115"></line>
   <line class="e-break" x1="217" y1="97" x2="231" y2="115"></line>
   <path class="e e--flowing" d="M 194 166 H 248"></path>
-  <path class="e e--severed" d="M 194 226 H 248"></path>
-  <line class="e-break" x1="207" y1="217" x2="221" y2="235"></line>
-  <line class="e-break" x1="217" y1="217" x2="231" y2="235"></line>
   <path class="e e--flowing" d="M 194 286 H 218 V 331 H 248"></path>
   <path class="e e--flowing" d="M 194 346 H 218 V 331 H 248"></path>
   <path class="e e--absent" d="M 194 406 H 248"></path>
   <path class="e e--lost" d="M 430 46 H 460 V 168 H 496"></path>
   <path class="e e--severed" d="M 430 106 H 460 V 184 H 496"></path>
   <path class="e e--flowing" d="M 430 166 H 460 V 200 H 496"></path>
-  <path class="e e--severed" d="M 430 226 H 460 V 216 H 496"></path>
   <path class="e e--flowing" d="M 430 331 H 460 V 232 H 496"></path>
   <path class="e e--impaired" d="M 660 198 H 754"></path>
   <text class="e-label" x="668" y="174">in 340</text>
@@ -133,11 +129,6 @@
     <text class="n-name" x="26" y="163">ResMed AirSense 11</text>
     <text class="n-val" x="26" y="179">AHI, leak · 5h 50m</text>
   </g>
-  <g class="n n--severed" data-node="src-ring" role="button" aria-label="Source Oura ring, severed but muted until 9 August" tabindex="-1">
-    <rect x="16" y="204" width="178" height="44" rx="2"></rect>
-    <text class="n-name" x="26" y="223">Oura ring gen3</text>
-    <text class="n-val" x="26" y="239">sleep · 2d · muted</text>
-  </g>
   <g class="n" data-node="src-phone" role="button" aria-label="Source phone health store, flowing, last push 15 minutes ago" tabindex="-1">
     <rect x="16" y="264" width="178" height="44" rx="2"></rect>
     <text class="n-name" x="26" y="283">Phone health store</text>
@@ -167,11 +158,6 @@
     <rect x="248" y="144" width="182" height="44" rx="2"></rect>
     <text class="n-name" x="258" y="163">importer-cpap.timer</text>
     <text class="n-val" x="258" y="179">waiting · next 04:00</text>
-  </g>
-  <g class="n" data-node="imp-ring" role="button" aria-label="Unit importer-oura timer, attempting but returning no rows" tabindex="-1">
-    <rect x="248" y="204" width="182" height="44" rx="2"></rect>
-    <text class="n-name" x="258" y="223">importer-oura.timer</text>
-    <text class="n-val" x="258" y="239">attempting · 0 rows</text>
   </g>
   <g class="n" data-node="api" role="button" aria-label="Unit api-ingest, active, two keys, 5207 rows in 24 hours" tabindex="-1">
     <rect x="248" y="294" width="182" height="74" rx="2"></rect>
@@ -274,13 +260,6 @@
                   <td>Nothing. The correlation ran and returned ρ = 0.51.</td>
                   <td>The number is confident and computed from 34 of 41 nights. Inherited cut, not a local fault.</td>
                   <td><a href="analysis.html">Analysis</a></td></tr>
-                <tr data-state="severed">
-                  <th scope="row">Oura ring → importer-oura</th>
-                  <td><span class="st st--severed">Severed</span> <span class="mute">⊘ to 09 Aug</span></td>
-                  <td><span class="fresh" data-age-s="176400" data-expect-s="86400"><span class="fresh__age">2d 1h ago</span><span class="fresh__expect">24h</span></span></td>
-                  <td>Sleep staging and skin temperature.</td>
-                  <td>Benign. Ring not worn while travelling; the mute expires on its own and the cut reappears if it is still real.</td>
-                  <td><a href="ingest.html">Ingest</a></td></tr>
                 <tr data-state="absent">
                   <th scope="row">Omron BP cuff → (no collector)</th>
                   <td><span class="st st--absent"><span aria-hidden="true">—</span> Not configured</span></td>
@@ -299,14 +278,13 @@
           <div class="pane__body--flush t-scroll">
             <table class="t">
               <thead><tr><th scope="col">Night</th><th scope="col">HRV</th><th scope="col">SpO₂</th>
-                <th scope="col">CPAP</th><th scope="col">Ring</th><th scope="col">Journal</th>
+                <th scope="col">CPAP</th><th scope="col">Journal</th>
                 <th scope="col">Meds</th><th class="num" scope="col">Complete</th></tr></thead>
               <tbody>
                 <tr><th scope="row">04–05 Aug</th>
                   <td><span class="pip pip--lost"></span><span class="sr-only">losing data</span></td>
                   <td><span class="pip pip--severed"></span><span class="sr-only">severed</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td><span class="pip pip--severed"></span><span class="sr-only">severed, muted</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td class="num">3 / 5</td></tr>
@@ -314,7 +292,6 @@
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td><span class="pip pip--severed"></span><span class="sr-only">severed, muted</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td class="num">5 / 5</td></tr>
@@ -324,24 +301,21 @@
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td class="num">6 / 6</td></tr>
+                  <td class="num">5 / 5</td></tr>
                 <tr><th scope="row">01–02 Aug</th>
-                  <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--severed"></span><span class="sr-only">severed</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td class="num">5 / 6</td></tr>
+                  <td class="num">4 / 5</td></tr>
                 <tr><th scope="row">31 Jul–01 Aug</th>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
                   <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td><span class="pip pip--flowing"></span><span class="sr-only">flowing</span></td>
-                  <td class="num">6 / 6</td></tr>
+                  <td class="num">5 / 5</td></tr>
               </tbody>
             </table>
           </div>
@@ -469,23 +443,6 @@
         <div class="pane__ft"><a href="data.html">Upload a file →</a></div>
       </div>
 
-      <div class="pane insp" data-detail="src-ring" hidden>
-        <div class="insp__hd"><h2>Oura ring gen3</h2><span class="mono">src-ring</span>
-          <span class="st st--severed"><span class="pip pip--severed" aria-hidden="true"></span> Severed</span>
-          <span class="mute">⊘ to 09 Aug</span></div>
-        <div class="pane__body stack--tight">
-          <p class="prose">The importer is attempting every window and the cloud API is returning empty
-          ones — the ring has not synced since 3 August because it has not been worn. That is a benign
-          severance, muted with an expiry, and on 9 August it returns to an unmuted severed edge on its
-          own.</p>
-          <p class="prose"><b>It is not re-badged as unconfigured.</b> A configured device that went
-          unworn is a different fact from a device that does not exist, and only the second one is
-          allowed to disappear from the rollup permanently.</p>
-        </div>
-        <div class="pane__ft"><span class="mute">Muted by <b>operator</b>, 03 Aug</span><span class="grow"></span>
-          <button class="btn btn--sm" type="button">End mute</button></div>
-      </div>
-
       <div class="pane insp pane--absent" data-detail="src-bp" hidden>
         <div class="insp__hd"><h2>Omron BP cuff</h2><span class="mono">src-bp</span>
           <span class="st st--absent"><span aria-hidden="true">—</span> Not configured</span></div>
@@ -598,16 +555,6 @@
           <span class="field__k">Next run</span><span class="field__v mono">04:00</span>
           <span class="field__k">Last run</span><span class="field__v mono">04:06 · accepted 2,406</span>
           <span class="field__k">Rejected</span><span class="field__v mono">0</span>
-        </div></div>
-      </div>
-
-      <div class="pane insp" data-detail="imp-ring" hidden>
-        <div class="insp__hd"><h2>importer-oura.timer</h2><span class="mono">imp-ring</span>
-          <span class="proc proc--inactive"><span class="proc__led" aria-hidden="true"></span> inactive (waiting)</span></div>
-        <div class="pane__body"><div class="fields">
-          <span class="field__k">Last attempt</span><span class="field__v mono">30m ago · 0 rows</span>
-          <span class="field__k">Last success</span><span class="field__v mono">2d 1h ago</span>
-          <span class="field__k">Note</span><span class="field__v">Attempting normally. The cloud API has nothing to give it.</span>
         </div></div>
       </div>
 
